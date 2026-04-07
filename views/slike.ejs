@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link rel="stylesheet" href="../style_slike.css">
+        <title>Slike</title>
+        <style>
+            @media (min-width: 1024px) {
+                :root {
+                    --positive-color: lightblue;
+                    --negative-color: white;
+                }
+                .histogram:nth-of-type(1) {
+                    /* PG-13 */
+                    background: linear-gradient(to right, var(--positive-color) 0% calc((2 / 20) * 100%),
+                                                      var(--negative-color) calc((2 / 20) * 100%) 100%);
+                }
+                .histogram:nth-of-type(2) {
+                    /* TV-MA */
+                    background: linear-gradient(to right, var(--positive-color) 0% calc((13 / 20) * 100%),
+                                                      var(--negative-color) calc((13 / 20) * 100%) 100%);
+                }
+
+                .histogram:nth-of-type(3) {
+                    /* PG */
+                    background: linear-gradient(to right, var(--positive-color) 0% calc((1 / 20) * 100%),
+                                                      var(--negative-color) calc((1 / 20) * 100%) 100%);
+                }
+
+                .histogram:nth-of-type(4) {
+                    /* TV-14 */
+                    background: linear-gradient(to right, var(--positive-color) 0% calc((2 / 20) * 100%),
+                                                      var(--negative-color) calc((2 / 20) * 100%) 100%);
+                }
+                .histogram:nth-of-type(5) {
+                    /* TV-PG */
+                    background: linear-gradient(to right, var(--positive-color) 0% calc((2 / 20) * 100%),
+                                                      var(--negative-color) calc((2 / 20) * 100%) 100%);
+                }
+                .divWithHistograms {
+                    display: block;
+                }
+                .divWithPieChart {
+                    display: none;
+                }
+                main {
+                    display: grid;
+                    grid-template-areas: "header ."
+                                        "menu ."
+                                        "tablica aside";
+                }
+                .divWithHistograms .historgram:hover {
+                    height: 24px;
+                    line-height: 24px;
+                }
+            }
+            @media (max-width: 1024px) {
+		#tablica {
+		   margin: 5px;
+		   width: calc(100vw - 60px);
+		}
+                .divWithPieChart {
+                    display: block;
+                }
+                .pieChart {
+                    background:
+                     radial-gradient(white 0% 50%,
+                                     transparent 50% 75%,
+                                   white 75% 100%),
+                    conic-gradient(red 0% calc((2 / 20) * 100%),
+                                                yellow calc((2 / 20) * 100%) calc(((2 + 13) / 20) * 100%),
+                                                green calc(((2 + 13) / 20) * 100%) calc(((2 + 13 + 1) / 20) * 100%),
+                                                blue calc(((2 + 13 + 1) / 20) * 100%) calc(((2 + 13 + 1 + 2) / 20) * 100%),
+                                                purple calc(((2 + 13 + 1 + 2) / 20) * 100%) 100%
+                                                );
+                    border-radius: 50%;
+                    width: calc(100vw - 70px);
+                    height: calc(100vw - 70px);
+                    margin-bottom: 50px;
+                }
+                .divWithHistograms {
+                    display: none;
+                }
+
+                figcaption {
+                    text-align: center;
+                }
+                main {
+                    display: block;
+                }
+                #menu {
+                    display: block;
+                    width: calc(100% - 20px);
+                }
+		#menu nav {
+		    width: calc(100vw - 20px);
+		}
+            }
+            main h1 {
+                grid-area: header;
+            }
+            main .divWithHistograms {
+                grid-area: divWithHistograms;
+            }
+            main .divWithPieChart {
+                grid-area: divWithPieChart;
+            }
+            main aside {
+                grid-area: aside;
+            }
+            aside figure img {
+                width: calc(100% - 30px);
+            }
+            #menu {
+                position: relative;
+            }
+            #menu nav {
+                display: none;
+            }
+	    @keyframes myAnimation {
+	      from {
+		      height: 0;
+	      }
+	      to {
+		      height: 100px;
+	      }
+	    }
+            #menu:hover nav {
+                display: block;
+                position: absolute;
+		background-color: transparent;
+		width: 300px;
+		max-width: calc(100vw - 20px);
+		animation: myAnimation 1s;
+		overflow: hidden;
+            }
+	    #menu:hover nav ul {
+	    	list-style: none;
+	    }
+	    #menu:hover nav li {
+	        background-color: lightYellow;
+		border: 1px solid black;
+		text-align: left;
+		padding: 3px;
+	    }
+	    #menu:hover nav li a {
+	    	color: black;
+		text-decoration: none;
+	    }
+	    #menu nav li:hover {
+	    	background-color: blue;
+	    }
+	    #menu nav li:hover a{
+	        color: white;
+	    }
+            #divSIzbornikom {
+                grid-area: menu;
+            }
+	    #tablica {
+	        grid-area: tablica;
+	    }
+	    #tablica, td, th {
+	    	border: 1px solid black;
+		border-collapse: collapse;
+	    }
+	    tr:nth-child(1):first-of-type {
+	        background-color: #333;
+		color: lightgray;
+	    }
+	    tr:nth-child(2n) {
+	    	background-color: #eee;
+	    }
+	    tr:nth-child(2n + 1) {
+	        background-color: #aaa;
+	    }
+	    main {
+		    gap: 5px;
+	    }
+	</style>
+    </head>
+    <body>
+        <main>
+			<h1>Ovdje je galerija slika</h1>
+<div id="divSIzbornikom">
+            <button id="menu">izbornik
+                <nav>
+			<ul>
+				<li><a href="/">Početna stranica</a></li>
+				<li><a href="grafikon">Grafikon</a></li>
+				<li><a href="slike">Slike</a></li>
+			</ul>
+              </nav>
+            </button>
+            </div>
+            </main>
+        <section class="gallery">
+        <%
+        popisSlika.forEach((slika)=>{
+            %>
+            <figure class="galerija_slika">
+                <img src="../slike/<%= slika %>" alt="<%= slika %>">
+                <figcaption><%= slika %></figcaption>
+            </figure>
+            <%
+        });
+         %>
+         </section>
+    </body>
+</html>
